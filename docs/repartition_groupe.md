@@ -26,20 +26,22 @@ Livrables attendus pour cette partie:
 - verification de qualite de schema et de lignage;
 - documentation technique associee dans `README.md` et `docs/rapport_final.md`.
 
-### Partie 2 : Ingestion et streaming
+### Partie 1 : Ingestion et streaming (ajoutee a ta contribution)
+
+Responsable: Abdelkebir
 
 Fichiers:
 - `producer/`
 - `spark/jobs/01_stream_kafka_to_bronze.py`
 
-### Partie 3 : Orchestration + Qualite + Dashboard
+### Partie 2 : Orchestration + Qualite + Dashboard
 
 Fichiers:
 - `airflow/`
 - `spark/jobs/05_quality_check.py`
 - `dashboard/`
 
-### Partie 4 : DevEx, tests, CI, packaging soutenance
+### Partie 3 : DevEx, tests, CI, packaging soutenance
 
 Fichiers:
 - `tests/`
