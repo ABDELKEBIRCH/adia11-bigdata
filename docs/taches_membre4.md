@@ -1,12 +1,10 @@
-﻿# Taches Membre 4
+﻿# Taches Ayoub (ayouub03)
 
 Branche: membre4-docs-compose
 
-Fichiers a modifier/pusher:
+Fichiers:
 - docs/
 - README.md
 - docker-compose.yml
 - PROJECT_COMPLETION_STATUS.md
 - .gitignore
-
-Objectif: documentation, livrables et docker-compose.
