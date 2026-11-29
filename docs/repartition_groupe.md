@@ -1,4 +1,4 @@
-## Repartition equilibree du projet ADIA-11 (4 membres)
+﻿## Repartition equilibree du projet ADIA-11 (4 membres)
 
 Depot : https://github.com/ABDELKEBIRCH/adia11-bigdata
 
@@ -29,7 +29,7 @@ Fichiers :
 
 Branche : `membre2-airflow-dashboard`
 
-Fichiers a pusher :
+Fichiers :
 - `airflow/`
 - `spark/jobs/05_quality_check.py`
 - `dashboard/`
@@ -41,10 +41,9 @@ git clone https://github.com/ABDELKEBIRCH/adia11-bigdata.git
 cd adia11-bigdata
 git checkout membre2-airflow-dashboard
 git add airflow spark/jobs/05_quality_check.py dashboard mlflow
-git commit -m "feat(wissal): airflow, qualite, dashboard et mlflow"
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "feat(wissal): airflow, qualite, dashboard et mlflow"
 git push -u origin membre2-airflow-dashboard
 ```
-PR : https://github.com/ABDELKEBIRCH/adia11-bigdata/pull/new/membre2-airflow-dashboard
 
 ---
 
@@ -52,7 +51,7 @@ PR : https://github.com/ABDELKEBIRCH/adia11-bigdata/pull/new/membre2-airflow-das
 
 Branche : `membre3-tests-ci-notebook`
 
-Fichiers a pusher :
+Fichiers :
 - `tests/`
 - `notebooks/`
 - `.github/workflows/ci.yml`
@@ -65,10 +64,9 @@ git clone https://github.com/ABDELKEBIRCH/adia11-bigdata.git
 cd adia11-bigdata
 git checkout membre3-tests-ci-notebook
 git add tests notebooks .github/workflows/ci.yml requirements-dev.txt .env.example
-git commit -m "feat(ismail): tests, notebook et CI"
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "feat(ismail): tests, notebook et CI"
 git push -u origin membre3-tests-ci-notebook
 ```
-PR : https://github.com/ABDELKEBIRCH/adia11-bigdata/pull/new/membre3-tests-ci-notebook
 
 ---
 
@@ -76,7 +74,7 @@ PR : https://github.com/ABDELKEBIRCH/adia11-bigdata/pull/new/membre3-tests-ci-no
 
 Branche : `membre4-docs-compose`
 
-Fichiers a pusher :
+Fichiers :
 - `docs/`
 - `README.md`
 - `docker-compose.yml`
@@ -89,29 +87,23 @@ git clone https://github.com/ABDELKEBIRCH/adia11-bigdata.git
 cd adia11-bigdata
 git checkout membre4-docs-compose
 git add docs README.md docker-compose.yml PROJECT_COMPLETION_STATUS.md .gitignore
-git commit -m "feat(ayoub): documentation et docker-compose"
+git commit --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>" -m "feat(ayoub): documentation et docker-compose"
 git push -u origin membre4-docs-compose
 ```
-PR : https://github.com/ABDELKEBIRCH/adia11-bigdata/pull/new/membre4-docs-compose
 
 ---
 
-### Invitation GitHub (a faire par toi, owner)
+### Invitation GitHub (owner)
 
-Sur GitHub : **Settings → Collaborators → Add people**  
-Ajouter :
-- `wissalkabous`
-- `ismailoxs`
-- `ayouub03`
+Settings -> Collaborators -> Add people :
+- wissalkabous
+- ismailoxs
+- ayouub03
 
-Sans invitation acceptee, ils ne pourront pas pusher.
-
----
+Lien : https://github.com/ABDELKEBIRCH/adia11-bigdata/settings/access
 
 ### Regles
-
-1. Chacun push avec **son propre compte**.
+1. Chacun push avec son propre compte.
 2. Une branche par membre.
-3. Pas de push direct sur `main`.
+3. Pas de push direct sur main.
 4. Pull Request obligatoire.
-5. Ne pas modifier les fichiers des autres.
