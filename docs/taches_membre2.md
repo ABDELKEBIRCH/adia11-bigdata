@@ -1,11 +1,9 @@
-﻿# Taches Membre 2
+﻿# Taches Wissal (wissalkabous)
 
 Branche: membre2-airflow-dashboard
 
-Fichiers a modifier/pusher:
+Fichiers:
 - airflow/
 - spark/jobs/05_quality_check.py
 - dashboard/
 - mlflow/
-
-Objectif: DAG Airflow, controle qualite, Streamlit, service MLflow.
