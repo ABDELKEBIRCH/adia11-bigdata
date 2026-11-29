@@ -57,5 +57,20 @@ title: "Guide de soutenance — ADIA-11"
 - **Pourquoi des copies Parquet pour Streamlit ?** Le tableau de bord n'a pas besoin de Spark : lecture directe avec pandas.
 - **Comment ajouter une source ?** Nouveau producteur vers le topic `offres` avec le même schéma JSON.
 
+## Finalisation : MLflow, CI/CD, notebook, gouvernance
+
+- **À quoi sert MLflow ici ?** À garder la trace de chaque entraînement du clustering : paramètres (Word2Vec, KMeans), silhouette pour chaque k, fichiers et modèles. On compare les essais dans l'interface (http://localhost:5000). Le code est dans `spark/jobs/tracking.py`.
+- **Que se passe-t-il si le serveur MLflow est arrêté ?** Le job ML continue : le suivi est optionnel et attrape ses propres erreurs (message `[mlflow] suivi ignoré`).
+- **Où sont stockés les modèles et les métriques ?** Métadonnées dans une base SQLite du serveur MLflow ; artefacts dans MinIO (`datalake/mlflow/`). Les modèles « officiels » restent dans `models/` (comme avant).
+- **Qu'est-ce que GitHub Actions ?** Un service qui exécute automatiquement un workflow à chaque `push` : ici les tests pytest, la validation de `docker-compose.yml` et le notebook (`.github/workflows/ci.yml`). C'est de l'intégration continue (CI) ; il n'y a pas de déploiement continu (CD).
+- **Pourquoi un notebook ?** Pour expliquer et rejouer la chaîne pas à pas, sans Docker, avec les vrais modules du projet (pas de code recopié).
+- **Qu'avez-vous fait pour la gouvernance ?** Règles de qualité (critiques bloquantes et alertes), quarantaine des rejets, traçabilité (offset Kafka, commits Hudi, runs MLflow), catalogue de données avec lignage (`data_catalog.py`), contrôle automatique du schéma de Silver. Limites : pas de contrôle d'accès, lignage au niveau des tables.
+- **ACID dans le projet ?** Oui pour Hudi : chaque upsert est un commit atomique sur la timeline, les lecteurs voient le dernier commit terminé, la clé `job_id` + `updated_at` garantit l'unicité. Le Bronze, lui, est un dossier Parquet sans transactions de table.
+- **SQL ou NoSQL ?** Spark SQL sur Parquet / Hudi (schéma fixe en Silver et Gold). Aucune base NoSQL ; on retrouve des idées NoSQL (messages clé-valeur JSON dans Kafka, JSON brut en Bronze, stockage objet).
+- **Et le théorème CAP ?** Le déploiement est mono-nœud, donc le compromis n'est pas exercé. En production, Kafka avec réplication et `acks=all` favorise la cohérence.
+- **SCD ?** Silver équivaut à un type 1 (la dernière version écrase la précédente par upsert). L'historique est conservé dans le Bronze et via le time travel Hudi. Pas de type 2 explicite.
+- **Hudi ou Iceberg ?** Deux formats de table équivalents dans leur rôle ; le guide impose Hudi (upserts, requêtes incrémentales, historique).
+- **Limites à reconnaître :** données simulées, pureté de clustering partiellement circulaire (métier déduit de l'intitulé), Silver relit tout le Bronze à chaque exécution, plateforme Docker complète à relancer après finalisation.
+
 ## Modifier le code devant le jury
-Exemples demandés : ajouter une compétence (`skills_dictionary.py`, dictionnaire `SKILL_ALIASES`), changer le nombre de partitions (`docker-compose.yml`, service `kafka-init`), changer la fréquence du DAG (`schedule` dans `adia11_weekly_trends.py`), changer `k` (`k_candidates` dans `ml_pipeline.py`), passer Hudi en MOR (`HUDI_TABLE_TYPE`).
+Exemples demandés : ajouter une compétence (`skills_dictionary.py`, dictionnaire `SKILL_ALIASES`), changer le nombre de partitions (`docker-compose.yml`, service `kafka-init`), changer la fréquence du DAG (`schedule` dans `adia11_weekly_trends.py`), changer `k` (`k_candidates` dans `ml_pipeline.py`), passer Hudi en MOR (`HUDI_TABLE_TYPE`), ajouter une règle de qualité (`05_quality_check.py`, liste `rules`), changer le nom de l'expérience MLflow (`MLFLOW_EXPERIMENT_NAME`), ajouter une valeur de k testée (`k_candidates`) et la retrouver dans MLflow, ajouter une colonne au catalogue (`data_catalog.py`) puis relancer `pytest tests/test_governance.py`.

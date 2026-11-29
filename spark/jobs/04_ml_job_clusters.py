@@ -1,11 +1,13 @@
 """MLlib : regroupement des métiers (Word2Vec + KMeans) à partir de la zone Silver.
 
 Sorties : tables Hudi gold/job_clusters et gold/cluster_summary, métriques (silhouette par k),
-modèles sauvegardés dans MinIO (models/) et copies Parquet pour le tableau de bord.
+modèles sauvegardés dans MinIO (models/), copies Parquet pour le tableau de bord et, si
+MLFLOW_TRACKING_URI est défini, un run MLflow (paramètres, métriques, artefacts).
 """
 from common import (GOLD_PATHS, MODELS_PATH, SILVER_PATH, export_parquet, get_spark, read_hudi, write_hudi)
 from ml_pipeline import run_clustering
 from pyspark.sql import functions as F
+from tracking import log_clustering_run
 
 
 def main() -> None:
@@ -30,6 +32,11 @@ def main() -> None:
     result["prep_model"].write().overwrite().save(f"{MODELS_PATH}/w2v_pipeline")
     result["kmeans_model"].write().overwrite().save(f"{MODELS_PATH}/kmeans")
     print("[ml] modèles sauvegardés dans MinIO", flush=True)
+
+    # Suivi des expériences MLflow (optionnel : sans MLFLOW_TRACKING_URI ou si le serveur est arrêté,
+    # on continue sans erreur). Voir tracking.py.
+    log_clustering_run(result, model_locations={"w2v_pipeline": f"{MODELS_PATH}/w2v_pipeline",
+                                                "kmeans": f"{MODELS_PATH}/kmeans"})
 
 
 if __name__ == "__main__":

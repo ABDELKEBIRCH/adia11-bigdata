@@ -5,6 +5,7 @@ import sys
 from pyspark.sql import functions as F
 
 from common import REJECTS_PATH, SILVER_PATH, export_parquet, get_spark, read_hudi
+from data_catalog import check_columns
 
 
 def main() -> None:
@@ -24,6 +25,12 @@ def main() -> None:
     except Exception:  # noqa: BLE001 - dossier absent si aucun rejet
         rejets = 0
 
+    # Gouvernance : le schéma réel de Silver doit correspondre au catalogue de données (data_catalog.py)
+    missing_cols, unexpected_cols = check_columns(silver.columns, "silver_offres")
+    n_schema_gaps = len(missing_cols) + len(unexpected_cols)
+    if n_schema_gaps:
+        print(f"[qualité] écart de schéma Silver : manquantes={missing_cols} inattendues={unexpected_cols}", flush=True)
+
     pct_sans_comp = round(100.0 * (metrics["offres_sans_competence"] or 0) / total, 2) if total else 100.0
     pct_villes = round(100.0 * (metrics["villes_inconnues"] or 0) / total, 2) if total else 100.0
     pct_rejets = round(100.0 * rejets / (rejets + total), 2) if (rejets + total) else 0.0
@@ -38,6 +45,7 @@ def main() -> None:
         ("% offres sans compétence détectée", pct_sans_comp, 35.0, False, pct_sans_comp <= 35.0),
         ("% villes non précisées", pct_villes, 10.0, False, pct_villes <= 10.0),
         ("% messages rejetés (quarantaine)", pct_rejets, 5.0, False, pct_rejets <= 5.0),
+        ("Colonnes Silver non conformes au catalogue", float(n_schema_gaps), 0.0, False, n_schema_gaps == 0),
     ]
     report = spark.createDataFrame(
         [(name, value, threshold, "critique" if critical else "alerte", "OK" if ok else "KO")

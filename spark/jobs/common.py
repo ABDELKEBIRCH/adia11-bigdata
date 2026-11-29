@@ -89,7 +89,15 @@ def get_spark(app_name: str, hudi: bool = True) -> SparkSession:
     return spark
 
 
-def hudi_options(table: str, key: str, precombine: str, partition: str | None = None) -> dict[str, str]:
+def hudi_options(table: str, key: str, precombine: str, partition: str | None = None,
+                 global_index: bool = False) -> dict[str, str]:
+    """Options d'écriture Hudi.
+
+    ``global_index`` : par défaut l'index de Hudi (BLOOM) ne cherche une clé QUE dans la partition de la
+    ligne entrante. Si la même clé (job_id) arrive avec une autre partition (posted_month différent), elle
+    est alors écrite une 2e fois => doublon. L'index GLOBAL_BLOOM cherche la clé dans toute la table et,
+    avec ``update.partition.path``, DÉPLACE la ligne vers sa nouvelle partition au lieu de la dupliquer.
+    """
     options = {
         "hoodie.table.name": table,
         "hoodie.datasource.write.recordkey.field": key,
@@ -103,6 +111,9 @@ def hudi_options(table: str, key: str, precombine: str, partition: str | None = 
         "hoodie.bulkinsert.shuffle.parallelism": "2",
         "hoodie.datasource.hive_sync.enable": "false",
     }
+    if global_index:
+        options["hoodie.index.type"] = "GLOBAL_BLOOM"
+        options["hoodie.bloom.index.update.partition.path"] = "true"
     if partition:
         options["hoodie.datasource.write.partitionpath.field"] = partition
         options["hoodie.datasource.write.hive_style_partitioning"] = "true"
@@ -113,8 +124,8 @@ def hudi_options(table: str, key: str, precombine: str, partition: str | None = 
 
 
 def write_hudi(df: DataFrame, path: str, table: str, key: str, precombine: str,
-               partition: str | None = None) -> None:
-    (df.write.format("hudi").options(**hudi_options(table, key, precombine, partition))
+               partition: str | None = None, global_index: bool = False) -> None:
+    (df.write.format("hudi").options(**hudi_options(table, key, precombine, partition, global_index))
      .mode("append").save(path))
 
 

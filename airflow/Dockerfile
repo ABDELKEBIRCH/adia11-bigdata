@@ -11,5 +11,7 @@ RUN mkdir -p /home/airflow/.ivy2 /opt/adia11 \
     && chown -R airflow /home/airflow/.ivy2 /opt/adia11
 
 USER airflow
-RUN pip install --no-cache-dir pyspark==3.5.1 minio==7.2.7
+# mlflow-skinny : client MLflow léger utilisé par spark/jobs/tracking.py (suivi des expériences, optionnel).
+# Version compatible avec les dépendances d'Airflow 2.9.3 (vérifiée avec ses fichiers de contraintes).
+RUN pip install --no-cache-dir pyspark==3.5.1 minio==7.2.7 mlflow-skinny==2.16.2
 ENV PYTHONUNBUFFERED=1

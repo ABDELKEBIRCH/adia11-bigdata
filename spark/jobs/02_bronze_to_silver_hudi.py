@@ -34,7 +34,8 @@ def main() -> None:
     print(f"[silver] bronze={n_bronze} parsés={n_valid} offres_uniques={n_silver} rejets={n_rejects}", flush=True)
 
     write_hudi(silver, SILVER_PATH, table="silver_offres", key="job_id",
-               precombine="updated_at", partition="posted_month")
+               precombine="updated_at", partition="posted_month",
+               global_index=True)  # même job_id dans un autre mois => la ligne est déplacée, pas dupliquée
     rejects.coalesce(1).write.mode("overwrite").parquet(REJECTS_PATH)
     print(f"[silver] table Hudi mise à jour : {SILVER_PATH}", flush=True)
 

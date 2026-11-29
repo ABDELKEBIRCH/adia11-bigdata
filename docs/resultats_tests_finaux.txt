@@ -1,0 +1,24 @@
+tests/test_governance.py::test_kafka_message_columns_match_json_schema PASSED
+tests/test_governance.py::test_silver_catalog_matches_silver_columns_in_order PASSED
+tests/test_governance.py::test_catalog_matches_real_schemas_names_and_types PASSED
+tests/test_governance.py::test_check_columns_reports_gaps PASSED        
+tests/test_governance.py::test_paths_match_data_lake_layout PASSED      
+tests/test_governance.py::test_hudi_keys_match_jobs PASSED              
+tests/test_governance.py::test_lineage_references_only_known_datasets PASSED
+tests/test_governance.py::test_generated_documentation_is_up_to_date PASSED
+tests/test_notebook.py::test_notebook_is_valid_nbformat PASSED          
+tests/test_notebook.py::test_notebook_mixes_explanations_and_code PASSED
+tests/test_notebook.py::test_every_code_cell_is_valid_python PASSED     
+tests/test_notebook.py::test_notebook_reuses_project_modules_instead_of_copying_code PASSED
+tests/test_notebook.py::test_saved_outputs_have_no_errors PASSED        
+tests/test_pipeline_local.py::test_skill_extraction_boundaries PASSED   
+tests/test_pipeline_local.py::test_silver_is_deduplicated_and_clean PASSED
+tests/test_pipeline_local.py::test_malformed_messages_are_quarantined PASSED
+tests/test_pipeline_local.py::test_latest_version_wins PASSED           
+tests/test_pipeline_local.py::test_skills_are_detected PASSED           
+tests/test_pipeline_local.py::test_gold_tables PASSED                   
+tests/test_pipeline_local.py::test_clustering PASSED                    
+tests/test_tracking_mlflow.py::test_tracking_disabled_without_uri PASSED
+tests/test_tracking_mlflow.py::test_run_is_logged_with_params_metrics_artifacts PASSED
+tests/test_tracking_mlflow.py::test_tracking_error_never_breaks_pipeline PASSED
+============================= 23 passed in 59.19s ==============================

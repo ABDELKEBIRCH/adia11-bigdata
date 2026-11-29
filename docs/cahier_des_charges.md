@@ -76,7 +76,7 @@ Si `quality_check` échoue (règle critique), Gold et ML ne s'exécutent pas.
 Indicateurs (offres, compétences, villes), compétences les plus demandées, carte de chaleur métier × compétence, tendances mensuelles, compétences en hausse / en baisse, offres par métier et par ville, salaires annoncés, associations de compétences, clusters de métiers, rapport de qualité. Filtres : période, métiers, villes.
 
 ## 6.7 Déploiement (Docker Compose)
-Un seul `docker-compose.yml` : kafka, kafka-init, kafka-ui, producer, minio, minio-init, spark-streaming, airflow, dashboard. Démarrage par `docker compose up -d --build`.
+Un seul `docker-compose.yml` : kafka, kafka-init, kafka-ui, producer, minio, spark-streaming, airflow, dashboard (le bucket MinIO est créé par le code Spark) ; la version finale ajoute le service mlflow (suivi des expériences). Démarrage par `docker compose up -d --build`.
 
 # 7. Exigences non fonctionnelles
 

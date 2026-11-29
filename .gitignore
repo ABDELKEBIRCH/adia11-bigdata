@@ -8,3 +8,8 @@ spark-warehouse/
 metastore_db/
 derby.log
 *.log
+
+# Secrets et fichiers locaux ajoutés avec MLflow / le notebook / la CI
+.env
+mlruns/
+.ipynb_checkpoints/
